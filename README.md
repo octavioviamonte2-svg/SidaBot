@@ -6,7 +6,7 @@
 
 ![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![WhatsApp](https://img.shields.io/badge/WhatsApp-Baileys-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)
-![Plataformas](https://img.shields.io/badge/Plataformas-Windows%20%7C%20Termux-0078D4?style=for-the-badge)
+![Plataformas](https://img.shields.io/badge/Plataformas-Windows%20%7C%20Termux%20%7C%20Linux-0078D4?style=for-the-badge)
 ![Comandos](https://img.shields.io/badge/Comandos-245%2B-FF6B00?style=for-the-badge)
 ![Licencia](https://img.shields.io/badge/Licencia-MIT-blue?style=for-the-badge)
 
@@ -83,6 +83,27 @@ rm -rf ~/SidaBot/baileys_auth_info && cd ~/SidaBot && bash start.sh
 4. Entra a la carpeta y haz doble clic en **`iniciar.bat`**.
    - La primera vez instala las dependencias automáticamente y te guía para vincular WhatsApp (`1` código o `2` QR).
    - Las siguientes veces arranca directo sin pedir vincular otra vez.
+
+---
+
+## 🐧 Instalación en Linux (Ubuntu / Debian / VPS)
+
+1. Instala **Node.js 20+**, **Git**, **FFmpeg** y **yt-dlp**:
+   ```bash
+   sudo apt update && sudo apt install -y git ffmpeg yt-dlp curl
+   curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+   sudo apt install -y nodejs
+   ```
+2. Clona el bot, instala dependencias e inícialo:
+   ```bash
+   git clone https://github.com/octavioviamonte2-svg/SidaBot.git ~/SidaBot
+   cd ~/SidaBot
+   npm install --omit=dev --no-audit --no-fund
+   bash start.sh
+   ```
+3. Vincula tu WhatsApp (`1` código o `2` QR) y escribe tu número de dueño.
+   - **Para volver a iniciarlo:** `cd ~/SidaBot && bash start.sh`
+   - **Para dejarlo 24/7 en segundo plano (opcional con `screen`):** `screen -S sidabot bash -c "cd ~/SidaBot && bash start.sh"`
 
 ---
 
