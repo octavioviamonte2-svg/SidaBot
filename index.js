@@ -26,9 +26,20 @@ for (const name of ['stickers', 'toimg', 'tomp4', 'namesticker', 'recortar', 'ow
   for (const c of [plugin.command, ...(plugin.aliases || [])]) commands.set(c, plugin);
 }
 
-const AUTH_DIR = path.join(__dirname, 'baileys_auth_info');
+const IN_ONEDRIVE = /onedrive/i.test(__dirname);
+const AUTH_DIR = (IN_ONEDRIVE && process.env.LOCALAPPDATA)
+  ? path.join(process.env.LOCALAPPDATA, 'SidaBot', 'baileys_auth_info')
+  : path.join(__dirname, 'baileys_auth_info');
 const QR_FILE = path.join(__dirname, 'qr.txt');
-let pairingNumber = (process.env.PAIRING_NUMBER || '').replace(/\D/g, '');
+
+function normalizePhone(raw) {
+  let s = String(raw || '').replace(/\D/g, '');
+  if (/^580\d{10}$/.test(s)) s = `58${s.slice(3)}`;
+  else if (/^04\d{9}$/.test(s)) s = `58${s.slice(1)}`;
+  return s;
+}
+
+let pairingNumber = normalizePhone(process.env.PAIRING_NUMBER);
 let pairingAsked = !!pairingNumber;
 let sessionReset = false;
 
@@ -71,9 +82,9 @@ function askPairingNumber() {
     return askMode();
   };
   const askNumber = async () => {
-    console.log('\nEscribe el número de WhatsApp del bot todo junto, sin espacios y con el código de país.');
-    console.log('Ejemplo: 50212345678 o +50212345678.');
-    const num = (await question('Número: ')).replace(/\D/g, '');
+    console.log('\nEscribe el número de WhatsApp del bot todo junto, sin espacios y con el código de país (sin el 0 inicial).');
+    console.log('Ejemplo Venezuela: 584141234567 (si pones 580414... o 0414..., se corrige solo).');
+    const num = normalizePhone(await question('Número: '));
     if (num.length >= 8 && num.length <= 15) return confirmNumber(num);
     console.log('Número no válido. Escríbelo todo junto con el código de país, por ejemplo 50212345678 o +50212345678.');
     return askNumber();
@@ -96,7 +107,7 @@ function askOwnerNumber() {
   console.log('Ejemplo: 50212345678 o +50212345678.');
   const ask = () => new Promise((resolve) => {
     rl.question('Número del dueño: ', (answer) => {
-      const num = String(answer || '').replace(/\D/g, '');
+      const num = normalizePhone(answer);
       if (!num) return resolve(ask());
       if (num.length < 8 || num.length > 15) {
         console.log('Número no válido. Escríbelo todo junto con el código de país, por ejemplo 50212345678 o +50212345678.');

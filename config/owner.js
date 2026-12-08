@@ -39,7 +39,9 @@ function isOwner(senderId) {
   return !!normalized && OWNERS.includes(normalized);
 }
 
-const AUTH_DIR = path.join(__dirname, '..', 'baileys_auth_info');
+const AUTH_DIR = (/onedrive/i.test(__dirname) && process.env.LOCALAPPDATA)
+  ? path.join(process.env.LOCALAPPDATA, 'SidaBot', 'baileys_auth_info')
+  : path.join(__dirname, '..', 'baileys_auth_info');
 
 /** Número real detrás de un LID (WhatsApp oculta el número), según el mapeo que guarda Baileys. */
 function phoneFromLid(jid) {
